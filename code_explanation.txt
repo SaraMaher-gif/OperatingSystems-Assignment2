@@ -1,0 +1,30 @@
+Exercise 1: Using fork() in C
+The fork() function is used to create a new process. The program has a parent process and a child process. Each one prints its own PID.
+
+Exercise 2: Starting Processes in the Background
+The & symbol is used to run a process in the background. The jobs command shows the background processes.
+
+Exercise 3: Stopping Processes
+The ps aux command shows the running processes. We use grep sleep to find the sleep process, then use kill with its PID to stop it.
+
+Exercise 4: Pausing and Resuming a Process
+The kill -STOP command pauses a process, and kill -CONT makes it continue running again.
+
+Exercise 5: Role of the Linker
+In this exercise, we use two C files. The first file contains the hello() function, and the second file calls this function. GCC links both files together to create one program.
+
+Exercise 6: Role of the Loader
+In this exercise, we create a simple C program that prints a message. We use the ldd command to see the shared libraries used by the program.
+C Files and Makefile
+- process_creation.c: Creates a parent and a child process using fork().
+- file1.c: Contains the hello() function.
+- file2.c: Calls the hello() function from file1.c.
+- simple_program.c: Prints a simple message.
+- Makefile: Contains the commands used to compile the C files and create the executable programs.
+
+
+1. Role of the Linker
+The Linker combines different object files and connects the functions used between them to create one executable program.
+
+2. Role of the Loader
+The Loader loads the executable program into memory so it can run. It also helps load the required shared libraries.
