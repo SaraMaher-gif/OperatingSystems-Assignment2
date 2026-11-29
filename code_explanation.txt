@@ -1,10 +1,8 @@
-#
 
-## Exercise 1: Using fork() in C
 
-**Code:**
+Exercise 1: Using fork() in C
 
-```c
+Code:
 #include <stdio.h>
 #include <unistd.h>
 
@@ -21,161 +19,156 @@ int main() {
 
     return 0;
 }
-```
 
-**Explanation:**
 
-- `stdio.h`: Used for printing.
-- `unistd.h`: Used for fork() and getpid().
-- `main()`: Starts the program.
-- `fork()`: Creates a child process.
-- `pid == 0`: Means child process.
-- `pid > 0`: Means parent process.
-- `getpid()`: Gets the process ID.
-- `else`: Means fork() failed.
-- `return 0`: Ends the program.
+Explanation:
 
-## Exercise 2: Background Processes
+- stdio.h: Used for printing.
+- unistd.h: Used for fork() and getpid().
+- main() : Starts the program.
+- fork(): Creates a child process.
+- pid == 0: Means child process.
+- pid > 0: Means parent process.
+- getpid(): Gets the process ID.
+- else: Means fork() failed.
+- return 0: Ends the program.
 
-**Commands:**
+ Exercise 2: Background Processes
 
-```bash
+Commands:
 sleep 300 &
 jobs
-```
 
-**Explanation:**
+Explanation:
 
-- `sleep 300`: Waits for 300 seconds.
-- `&`: Runs the command in the background.
-- `jobs`: Shows background processes.
+- sleep 300: Waits for 300 seconds.
+- &: Runs the command in the background.
+- jobs: Shows background processes.
 
-## Exercise 3: Stopping Processes
+ Exercise 3: Stopping Processes
 
-**Commands:**
-
-```bash
+Commands:
 ps aux | grep sleep
 kill PID
 ps aux | grep sleep
-```
 
-**Explanation:**
+Explanation:
 
-- `ps aux`: Shows running processes.
-- `|`: Passes output to another command.
-- `grep sleep`: Searches for the sleep process.
-- `kill PID`: Stops the selected process.
-- `PID`: The process ID.
+- ps aux: Shows running processes.
+- |: Passes output to another command.
+- grep sleep: Searches for the sleep process.
+- kill PID: Stops the selected process.
+- PID : The process ID.
 
-## Exercise 4: Pausing and Resuming Processes
+ Exercise 4: Pausing and Resuming Processes
 
-**Commands:**
+Commands:
 
-```bash
 kill -STOP PID
 kill -CONT PID
-```
 
-**Explanation:**
+Explanation:
 
-- `kill -STOP PID`: Pauses the process.
-- `kill -CONT PID`: Resumes the process.
+- kill -STOP PID: Pauses the process.
+- kill -CONT PID: Resumes the process.
 
-## Exercise 5: Linker
+Exercise 5: Linker
 
-**file1.c:**
+file1.c:
 
-```c
 #include <stdio.h>
 
 void hello() {
     printf("Hello from file1!\n");
 }
-```
 
-**Explanation:**
 
-- `stdio.h`: Used for printing.
-- `hello()`: Defines a function.
-- `printf()`: Prints a message.
+Explanation:
 
-**file2.c:**
+- stdio.h: Used for printing.
+- hello(): Defines a function.
+- printf(): Prints a message.
 
-```c
+file2.c:
+
 void hello();
 
 int main() {
     hello();
     return 0;
 }
-```
 
-**Explanation:**
+Explanation:
 
-- `void hello();`: Declares the function.
-- `main()`: Starts the program.
-- `hello()`: Calls the function in file1.c.
-- `return 0`: Ends the program.
+- void hello();: Declares the function.
+- main(): Starts the program.
+- hello(): Calls the function in file1.c.
+- return 0: Ends the program.
 
-**Compile and Run:**
+Compile and Run:
 
-```bash
 gcc file1.c file2.c -o output_program
 ./output_program
-```
 
-- `gcc`: Compiles and links both files.
-- `-o`: Sets the output program name.
-- `./output_program`: Runs the program.
+- gcc: Compiles and links both files.
+- -o: Sets the output program name.
+- ./output_program: Runs the program.
 
-## Exercise 6: Loader
+ Exercise 6: Loader
 
-**Code:**
+Code:
 
-```c
 #include <stdio.h>
 
 int main() {
     printf("This is a simple program.\n");
     return 0;
 }
-```
 
-**Explanation:**
+Explanation:
 
-- `stdio.h`: Used for printing.
-- `main()`: Starts the program.
-- `printf()`: Prints a message.
-- `return 0`: Ends the program.
+- stdio.h: Used for printing.
+- main(): Starts the program.
+- printf(): Prints a message.
+- return 0: Ends the program.
 
-**Commands:**
+Commands:
 
-```bash
 gcc simple_program.c -o simple_program
 ./simple_program
 ldd simple_program
-```
 
-- `gcc`: Compiles the program.
-- `-o`: Sets the output name.
-- `./simple_program`: Runs the program.
-- `ldd`: Shows the shared libraries used by the program.
+- gcc: Compiles the program.
+- -o: Sets the output name.
+- ./simple_program: Runs the program.
+- ldd: Shows the shared libraries used by the program.
 
-## Makefile Explanation
+ Makefile 
 
 The Makefile contains commands to compile the C programs.
+Code:
+all: process_creation output_program simple_program
 
-- `all`: Builds all programs.
-- `process_creation`: Compiles process_creation.c.
-- `output_program`: Compiles file1.c and file2.c.
-- `simple_program`: Compiles simple_program.c.
-- `gcc`: Compiles the C files.
-- `make`: Runs the Makefile.
+process_creation: process_creation.c
+	gcc process_creation.c -o process_creation
 
-## Linker and Loader
+output_program: file1.c file2.c
+	gcc file1.c file2.c -o output_program
 
-**Linker:** Combines object files and connects functions to create an executable program.
+simple_program: simple_program.c
+	gcc simple_program.c -o simple_program
+Explanation:
 
-**Loader:** Loads the executable into memory so the operating system can run it.
+- all: Builds all programs.
+- process_creation: Compiles process_creation.c.
+- output_program: Compiles file1.c and file2.c.
+- simple_program: Compiles simple_program.c.
+- gcc: Compiles the C files.
+- make: Runs the Makefile.
+
+ Linker and Loader
+
+Linker: Combines object files and connects functions to create an executable program.
+
+Loader: Loads the executable into memory so the operating system can run it.
 
